@@ -26,6 +26,7 @@ A complete, zero-bloat, hardware-accelerated screen annotation and drawing suite
 
 2. **Hardware-Accelerated Inking & Brushes**:
    - 144Hz+ butter-smooth Direct2D drawing with quadratic Bézier curve interpolation.
+   - **Mouse, Touch & Pen Support**: Full support for mice, touchscreens, and pen/stylus tablets (including Wacom devices), with Windows press-and-hold and pen flicks disabled on the canvas for zero start-of-stroke lag while preserving physical barrel-button actions.
    - **Pen Mode** (`F` key): Solid color inking with subpixel accuracy.
    - **Highlighter Mode** (`H` key): Translucent alpha-blended highlighting.
    - Mouse wheel or **`[`** / **`]`** keys dynamically resize brush thickness with a real-time 1:1 circular indicator dot showing active color and zoom level.

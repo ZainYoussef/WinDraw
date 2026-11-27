@@ -30,7 +30,7 @@ A complete, zero-bloat, hardware-accelerated screen annotation and drawing suite
 
 2. **Hardware-Accelerated Inking & Brushes**:
    - 144Hz+ butter-smooth Direct2D drawing with quadratic Bézier curve interpolation.
-   - **Mouse, Touch & Pen Support**: Full support for mice, touchscreens, and pen/stylus tablets (including Wacom devices), with Windows press-and-hold and pen flicks disabled on the canvas for zero start-of-stroke lag while preserving physical barrel-button actions.
+   - **Mouse, Touch & Pen Support**: Full support for mice, touchscreens, and pen/stylus tablets (including Wacom devices), with Windows press-and-hold and pen flicks disabled on the canvas for zero start-of-stroke lag while preserving physical barrel-button actions. The radial quick menu and right-click eraser require a mouse right-click or pen barrel button (touchscreen users can switch tools and erase from the floating toolbar).
    - **Pen Mode** (`F` key): Solid color inking with subpixel accuracy.
    - **Highlighter Mode** (`H` key): Translucent alpha-blended highlighting.
    - Mouse wheel or **`[`** / **`]`** keys dynamically resize brush thickness with a real-time 1:1 circular indicator dot showing active color and zoom level.
@@ -8414,11 +8414,12 @@ void ShowOverlay() {
             vx, vy, vw, vh,
             NULL, NULL, wc.hInstance, NULL
         );
-        if (g_hOverlayWnd) {
-            SetPropW(g_hOverlayWnd, L"MicrosoftTabletPenServiceProperty", (HANDLE)kTabletDisableFlags);
-            SetLayeredWindowAttributes(g_hOverlayWnd, 0, 255, LWA_ALPHA);
-            CreateD2DResources(g_hOverlayWnd);
+        if (!g_hOverlayWnd) {
+            return;
         }
+        SetPropW(g_hOverlayWnd, L"MicrosoftTabletPenServiceProperty", (HANDLE)kTabletDisableFlags);
+        SetLayeredWindowAttributes(g_hOverlayWnd, 0, 255, LWA_ALPHA);
+        CreateD2DResources(g_hOverlayWnd);
     }
     else {
         SetWindowPos(g_hOverlayWnd, HWND_TOPMOST, vx, vy, vw, vh, SWP_NOACTIVATE);
